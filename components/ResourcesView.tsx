@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { AlertTriangle, CheckCircle2, ChevronDown, ExternalLink, FileSpreadsheet, FileText, Loader2, Plus, RefreshCw, Search, X } from "lucide-react";
 import { DriveFile, formatDate } from "@/lib/types";
+import ShareDialog from "@/components/ShareDialog";
 
 type Kind = DriveFile["kind"];
 
@@ -13,6 +14,7 @@ export default function ResourcesView() {
   const [status, setStatus] = useState<"loading" | "ready" | "not_connected" | "error">("loading");
   const [error, setError] = useState("");
   const [created, setCreated] = useState<{ file: DriveFile; inFolder: boolean } | null>(null);
+  const [sharing, setSharing] = useState<DriveFile | null>(null); // "Share this file?" popup after creating
   const [query, setQuery] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const [creating, setCreating] = useState<Kind | null>(null);
@@ -55,6 +57,7 @@ export default function ResourcesView() {
     setCreating(null);
     setQuery("");
     setCreated(data);
+    setSharing(data.file);
     await load(); // refresh from Google so the list shows exactly what is in Drive
     return null;
   }
@@ -195,6 +198,7 @@ export default function ResourcesView() {
       )}
 
       {creating && <NameDialog kind={creating} onCancel={() => setCreating(null)} onCreate={handleCreate} />}
+      {sharing && <ShareDialog fileId={sharing.id} fileName={sharing.name} justCreated onClose={() => setSharing(null)} />}
     </div>
   );
 }

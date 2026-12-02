@@ -3,6 +3,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { ExternalLink, FileSpreadsheet, FileText, Loader2, RotateCw } from "lucide-react";
 import ComplianceCheck from "@/components/ComplianceCheck";
+import ManageAccess from "@/components/ManageAccess";
 
 // Phone-sized screens (below Tailwind's "md" breakpoint).
 const MOBILE_QUERY = "(max-width: 767px)";
@@ -45,6 +46,7 @@ function MobileOpenCard({ openUrl, label, name, fileId }: { openUrl: string; lab
           Open in {label} <ExternalLink size={14} />
         </a>
         <ComplianceCheck fileId={fileId} name={name} fullWidth />
+        <ManageAccess fileId={fileId} name={name} fullWidth />
         <p className="mt-3 text-[11px] leading-relaxed text-gray-500">
           On phones, Google only allows a read-only view inside other websites, so the file opens in {label}.
           Changes save to the shared Google Drive folder.
@@ -82,6 +84,7 @@ function DesktopEditor({ src, openUrl, label, name, fileId }: { src: string; ope
         </p>
         <div className="flex w-full shrink-0 justify-end gap-1.5 md:w-auto">
           <ComplianceCheck fileId={fileId} name={name} />
+          <ManageAccess fileId={fileId} name={name} />
           <button onClick={reload} className="flex items-center gap-1 rounded-md border border-line bg-white px-2.5 py-1.5 hover:bg-gray-50">
             <RotateCw size={12} /> Reload
           </button>
